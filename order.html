@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สั่งซื้อ | Happy Tails Raccoon Café</title>
+
+<style>
+/* ===================== Google Font ===================== */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Mali:wght@500;700&display=swap');
+
+/* ===================== Reset & Base ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --brown-dark: #5b3a29;
+  --brown: #8a5a3c;
+  --brown-light: #c69c6d;
+  --cream: #fdf6ec;
+  --cream-dark: #f3e6d2;
+  --green: #6b8f57;
+  --green-dark: #4f6e3f;
+  --shadow: 0 8px 20px rgba(91, 58, 41, 0.15);
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+  color: var(--brown-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 60px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== Header ===================== */
+.site-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.site-header h1 {
+  font-family: 'Mali', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--brown-dark);
+}
+
+.site-header p {
+  color: var(--brown);
+  margin-top: 6px;
+  font-weight: 300;
+}
+
+/* ===================== Main Layout (Grid) ===================== */
+.order-wrapper {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* ===================== Product Card ===================== */
+.product-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: scaleIn 0.5s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(91, 58, 41, 0.22);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.product-image-wrap {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.08);
+}
+
+.product-info {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-info h2 {
+  font-family: 'Mali', cursive;
+  font-size: 1.7rem;
+  color: var(--brown-dark);
+}
+
+.product-price {
+  color: var(--green-dark);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.product-desc {
+  color: #7a6655;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ===================== Quantity Selector ===================== */
+.qty-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.qty-label {
+  font-weight: 500;
+  color: var(--brown);
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--cream-dark);
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid var(--brown-light);
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--brown-light);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.qty-btn:hover {
+  background: var(--brown);
+  transform: scale(1.05);
+}
+
+.qty-btn:active {
+  transform: scale(0.92);
+}
+
+.qty-display {
+  width: 48px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  background: transparent;
+  user-select: none;
+}
+
+/* ===================== Summary Box ===================== */
+.summary-box {
+  background: var(--cream-dark);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 60, 0.15);
+}
+
+.summary-box .label {
+  font-weight: 500;
+  color: var(--brown);
+}
+
+.summary-box .total-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  transition: transform 0.2s ease;
+}
+
+.total-price.bump {
+  transform: scale(1.15);
+}
+
+/* ===================== Buttons Row ===================== */
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.btn {
+  flex: 1 1 200px;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-confirm {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(107, 143, 87, 0.4);
+}
+
+.btn-confirm:hover {
+  background: var(--green-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(79, 110, 63, 0.45);
+}
+
+.btn-back {
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--brown-light);
+}
+
+.btn-back:hover {
+  background: var(--cream-dark);
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ===================== Modal ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(91, 58, 41, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--cream);
+  border-radius: 24px;
+  max-width: 420px;
+  width: 100%;
+  padding: 32px 28px 28px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1);
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.modal-box h2 {
+  font-family: 'Mali', cursive;
+  color: var(--green-dark);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.modal-details {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-details .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--brown-dark);
+}
+
+.modal-details .row span:first-child {
+  color: #8a7a6a;
+}
+
+.modal-details .row.total {
+  border-top: 1px dashed var(--brown-light);
+  padding-top: 8px;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-dark);
+}
+
+.modal-thanks {
+  color: var(--brown);
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.modal-thanks strong {
+  display: block;
+  color: var(--brown-dark);
+  font-family: 'Mali', cursive;
+  font-size: 1.1rem;
+  margin-top: 4px;
+}
+
+.modal-box .btn {
+  width: 100%;
+}
+
+/* ===================== Responsive ===================== */
+@media (min-width: 640px) {
+  .product-card {
+    flex-direction: row;
+  }
+  .product-image-wrap {
+    width: 42%;
+    aspect-ratio: auto;
+  }
+  .product-info {
+    width: 58%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions-row {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== Header ===================== -->
+<header class="site-header">
+  <h1>🦝 Happy Tails Raccoon Café</h1>
+  <p>ยืนยันรายการสั่งซื้อของคุณ</p>
+</header>
+
+<!-- ===================== Order Section ===================== -->
+<main class="order-wrapper">
+  <section class="product-card" id="productCard">
+    <div class="product-image-wrap">
+      <img id="productImage" src="" alt="รูปสินค้า">
+    </div>
+    <div class="product-info">
+      <h2 id="productName">กำลังโหลด...</h2>
+      <div class="product-price" id="productPrice"></div>
+      <p class="product-desc" id="productDesc"></p>
+
+      <!-- จำนวนสินค้า -->
+      <div class="qty-section">
+        <span class="qty-label">จำนวน</span>
+        <div class="qty-controls">
+          <button class="qty-btn" id="btnMinus" aria-label="ลดจำนวน">−</button>
+          <div class="qty-display" id="qtyDisplay">1</div>
+          <button class="qty-btn" id="btnPlus" aria-label="เพิ่มจำนวน">+</button>
+        </div>
+      </div>
+
+      <!-- สรุปยอดรวม -->
+      <div class="summary-box">
+        <span class="label">ยอดรวมทั้งหมด</span>
+        <span class="total-price" id="totalPrice">0 บาท</span>
+      </div>
+
+      <!-- ปุ่มต่าง ๆ -->
+      <div class="actions-row">
+        <button class="btn btn-confirm" id="btnConfirm">ยืนยันการสั่งซื้อ</button>
+        <button class="btn btn-back" id="btnBackMenu">กลับหน้าเมนู</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== Modal Popup ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h2>สั่งซื้อสำเร็จ</h2>
+
+    <div class="modal-details">
+      <div class="row"><span>ชื่อสินค้า</span><span id="modalName">-</span></div>
+      <div class="row"><span>จำนวน</span><span id="modalQty">-</span></div>
+      <div class="row"><span>ราคาต่อชิ้น</span><span id="modalUnitPrice">-</span></div>
+      <div class="row total"><span>ราคารวม</span><span id="modalTotal">-</span></div>
+    </div>
+
+    <p class="modal-thanks">
+      ขอบคุณที่ใช้บริการ
+      <strong>Happy Tails Raccoon Café 🦝</strong>
+    </p>
+
+    <button class="btn btn-confirm" id="btnModalBack">กลับหน้าเมนู</button>
+  </div>
+</div>
+
+<script>
+/* ===================== ข้อมูลเมนูทั้งหมด ===================== */
+const menuItems = {
+  1: {
+    name: "Happy Tails Latte",
+    price: 145,
+    desc: "ลาเต้สูตรพิเศษของร้าน หอมกลิ่นกาแฟคั่วใหม่ เข้มข้นกำลังดี",
+    img: "https://drive.google.com/thumbnail?id=1idrI4mxknozZl8L2oHBLpEo0I13MTNln&sz=w1000"
+  },
+  2: {
+    name: "Caramel Raccoon Latte",
+    price: 155,
+    desc: "ลาเต้คาราเมลหวานละมุน ตัดรสด้วยกาแฟเข้มข้น",
+    img: "https://drive.google.com/thumbnail?id=17uEc-cgj8eig205XHbWrF71iA7zI5C0A&sz=w1000"
+  },
+  3: {
+    name: "Matcha Forest Latte",
+    price: 165,
+    desc: "มัทฉะแท้จากญี่ปุ่น ผสมนมสดเข้มข้น กลิ่นหอมสดชื่น",
+    img: "https://drive.google.com/thumbnail?id=1beEtsmkV3mtZ6QoQzJ_PE1TFOsiNxq46&sz=w1000"
+  },
+  4: {
+    name: "Cocoa Paw",
+    price: 150,
+    desc: "ช็อกโกแลตเข้มข้น หวานนุ่ม ดื่มได้ทั้งร้อนและเย็น",
+    img: "https://drive.google.com/thumbnail?id=18lnlCOibRoluHlBk1H35pZ2kBzN-YB7A&sz=w1000"
+  },
+  5: {
+    name: "Brown Sugar Milk",
+    price: 140,
+    desc: "นมสดผสมไซรัปน้ำตาลทรายแดง หอมหวานกลมกล่อม",
+    img: "https://drive.google.com/thumbnail?id=1_4GI7tS_mEre9b3LmdLtYaqNPro-Ubr6&sz=w1000"
+  },
+  6: {
+    name: "New York Cheesecake",
+    price: 180,
+    desc: "ชีสเค้กเนื้อแน่นสไตล์นิวยอร์ก หอมมัน ละลายในปาก",
+    img: "https://drive.google.com/thumbnail?id=1PVkahynf6acLtGNDt0SzxkECO9mF2WPE&sz=w1000"
+  },
+  7: {
+    name: "Chocolate Lava Cake",
+    price: 195,
+    desc: "เค้กช็อกโกแลตลาวาเนื้อนุ่ม ไหลทะลักเมื่อตัด",
+    img: "https://drive.google.com/thumbnail?id=1bHc0caicG7IC9cGIj8de3tdx66EmTXcX&sz=w1000"
+  },
+  8: {
+    name: "Honey Waffle Set",
+    price: 220,
+    desc: "วาฟเฟิลกรอบนอกนุ่มใน ราดน้ำผึ้งแท้ เสิร์ฟพร้อมผลไม้",
+    img: "https://drive.google.com/thumbnail?id=1sQ4C-aqzJ-iyhIBzDxTYfd1e_uuafTnz&sz=w1000"
+  },
+  9: {
+    name: "Vanilla Ice Cream",
+    price: 99,
+    desc: "ไอศกรีมวานิลลาเนื้อเนียน หอมหวานละมุนลิ้น",
+    img: "https://drive.google.com/thumbnail?id=1xYV_FdSjUMEgrqPMDTeFeg_S7ius5f8a&sz=w1000"
+  },
+  10: {
+    name: "Berry Soda Sparkling",
+    price: 120,
+    desc: "โซดาผลไม้เบอร์รี่ซ่าสดชื่น คลายร้อนได้ดีเยี่ยม",
+    img: "https://drive.google.com/thumbnail?id=1F5tgKgwcGt5agZqpjE3u4sm624lRLsER&sz=w1000"
+  }
+};
+
+/* ===================== อ่านค่า item จาก URL ===================== */
+const params = new URLSearchParams(window.location.search);
+const itemId = params.get("item");
+const currentItem = menuItems[itemId];
+
+/* ===================== ตัวแปรสถานะจำนวนสินค้า ===================== */
+let quantity = 1;
+
+/* ===================== อ้างอิง Element ต่าง ๆ ===================== */
+const elName = document.getElementById("productName");
+const elPrice = document.getElementById("productPrice");
+const elDesc = document.getElementById("productDesc");
+const elImage = document.getElementById("productImage");
+const elQtyDisplay = document.getElementById("qtyDisplay");
+const elTotalPrice = document.getElementById("totalPrice");
+
+const btnPlus = document.getElementById("btnPlus");
+const btnMinus = document.getElementById("btnMinus");
+const btnConfirm = document.getElementById("btnConfirm");
+const btnBackMenu = document.getElementById("btnBackMenu");
+const btnModalBack = document.getElementById("btnModalBack");
+
+const modalOverlay = document.getElementById("modalOverlay");
+const modalName = document.getElementById("modalName");
+const modalQty = document.getElementById("modalQty");
+const modalUnitPrice = document.getElementById("modalUnitPrice");
+const modalTotal = document.getElementById("modalTotal");
+
+/* ===================== ฟังก์ชันแสดงข้อมูลสินค้า ===================== */
+function renderProduct() {
+  if (!currentItem) {
+    // กรณีไม่พบสินค้าที่ตรงกับ item id
+    elName.textContent = "ไม่พบสินค้าที่เลือก";
+    elDesc.textContent = "กรุณากลับไปเลือกสินค้าจากหน้าเมนูอีกครั้ง";
+    elPrice.textContent = "";
+    elImage.src = "";
+    btnConfirm.disabled = true;
+    btnConfirm.style.opacity = "0.5";
+    btnConfirm.style.cursor = "not-allowed";
+    return;
+  }
+
+  elName.textContent = currentItem.name;
+  elPrice.textContent = currentItem.price.toLocaleString() + " บาท / ชิ้น";
+  elDesc.textContent = currentItem.desc;
+  elImage.src = currentItem.img;
+  elImage.alt = currentItem.name;
+
+  updateTotal();
+}
+
+/* ===================== อัปเดตราคารวม Real-time ===================== */
+function updateTotal() {
+  if (!currentItem) return;
+
+  elQtyDisplay.textContent = quantity;
+  const total = currentItem.price * quantity;
+  elTotalPrice.textContent = total.toLocaleString() + " บาท";
+
+  // เพิ่ม animation bump เล็กน้อยตอนเปลี่ยนราคา
+  elTotalPrice.classList.add("bump");
+  setTimeout(() => elTotalPrice.classList.remove("bump"), 200);
+}
+
+/* ===================== ปุ่มเพิ่มจำนวน ===================== */
+btnPlus.addEventListener("click", () => {
+  if (!currentItem) return;
+  quantity++;
+  updateTotal();
+});
+
+/* ===================== ปุ่มลดจำนวน (ขั้นต่ำ 1) ===================== */
+btnMinus.addEventListener("click", () => {
+  if (!currentItem) return;
+  if (quantity > 1) {
+    quantity--;
+    updateTotal();
+  }
+});
+
+/* ===================== ปุ่มกลับหน้าเมนู ===================== */
+btnBackMenu.addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+
+btnModalBack.addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+
+/* ===================== ปุ่มยืนยันการสั่งซื้อ -> เปิด Modal ===================== */
+btnConfirm.addEventListener("click", () => {
+  if (!currentItem) return;
+
+  const total = currentItem.price * quantity;
+
+  // เติมข้อมูลลงใน Modal
+  modalName.textContent = currentItem.name;
+  modalQty.textContent = quantity + " ชิ้น";
+  modalUnitPrice.textContent = currentItem.price.toLocaleString() + " บาท";
+  modalTotal.textContent = total.toLocaleString() + " บาท";
+
+  // แสดง Modal ด้วย animation
+  modalOverlay.classList.add("active");
+});
+
+/* ===================== ปิด Modal เมื่อคลิกพื้นหลัง (overlay) ===================== */
+modalOverlay.addEventListener("click", (e) => {
+  if (e.target === modalOverlay) {
+    modalOverlay.classList.remove("active");
+  }
+});
+
+/* ===================== เริ่มต้นแสดงผลเมื่อโหลดหน้า ===================== */
+renderProduct();
+</script>
+
+</body>
+</html>
